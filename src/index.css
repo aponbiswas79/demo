@@ -1,0 +1,638 @@
+@import "tailwindcss";
+@import "./showtime.css";
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+@font-face {
+  font-family: "Maglite";
+  src:
+    url("/fonts/maglite/Maglite.otf") format("opentype"),
+    url("/fonts/maglite/Maglite.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aesthetic Script";
+  src:
+    url("/fonts/aesthetic/aesthetic-script.otf") format("opentype"),
+    url("/fonts/aesthetic/aesthetic-script.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aesthetic";
+  src:
+    url("/fonts/aesthetic/aesthetic-script.otf") format("opentype"),
+    url("/fonts/aesthetic/aesthetic-script.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Elegante Classica";
+  src: url("/fonts/elegante/elegante-classica.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Elegante";
+  src: url("/fonts/elegante/elegante-classica.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-snap-type: y proximity;
+}
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  background: #fff;
+  color: #171717;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.snap-start {
+  scroll-snap-align: start;
+}
+.snap-always {
+  scroll-snap-stop: always;
+}
+
+.hero-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+.hero-body {
+  font-family: "Work Sans", sans-serif;
+}
+.hero-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Birthday experience tools */
+.birthday-tools {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid rgba(245, 201, 141, 0.24);
+  border-radius: 24px;
+  background: rgba(12, 10, 16, 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+.birthday-tools button,
+.birthday-section-nav button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(245, 201, 141, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f7d6a8;
+  font-size: 19px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.birthday-tools button:hover,
+.birthday-section-nav button:hover {
+  background: rgba(245, 201, 141, 0.2);
+  transform: scale(1.06);
+}
+.birthday-tools button:focus-visible,
+.birthday-section-nav button:focus-visible,
+.birthday-modal button:focus-visible,
+.birthday-modal input:focus-visible,
+.birthday-modal textarea:focus-visible {
+  outline: 3px solid #f6c98e;
+  outline-offset: 3px;
+}
+.birthday-section-nav {
+  position: fixed;
+  z-index: 999;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(245, 201, 141, 0.2);
+  border-radius: 30px;
+  background: rgba(12, 10, 16, 0.78);
+  backdrop-filter: blur(14px);
+}
+.birthday-section-nav button {
+  width: 29px;
+  height: 29px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.birthday-section-nav button[aria-current="step"] {
+  background: #d49a58;
+  color: #1a1010;
+  border-color: #f5d4a7;
+}
+.birthday-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(9px);
+}
+.birthday-modal {
+  width: min(560px, 100%);
+  max-height: min(86vh, 850px);
+  overflow: auto;
+  border: 1px solid rgba(245, 201, 141, 0.25);
+  border-radius: 24px;
+  background: linear-gradient(150deg, #211827, #0d0b12 72%);
+  color: #f8f0e5;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.55);
+  padding: 22px;
+}
+.birthday-modal header,
+.birthday-modal footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.birthday-modal header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.birthday-modal header h2 {
+  font:
+    600 26px Georgia,
+    serif;
+  color: #f5c98d;
+  margin: 3px 0 0;
+}
+.birthday-eyebrow {
+  font:
+    600 9px Arial,
+    sans-serif;
+  letter-spacing: 0.22em;
+  color: #c7a77e;
+  margin: 0;
+}
+.birthday-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #66513f;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+.birthday-panel-content {
+  padding: 18px 0 8px;
+}
+.birthday-muted {
+  color: #b8adbf;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.birthday-alert {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(190, 106, 64, 0.15);
+  border: 1px solid rgba(255, 170, 110, 0.25);
+  color: #ffd1ad;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.birthday-track {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  margin: 15px 0;
+}
+.birthday-track strong,
+.birthday-track small {
+  display: block;
+}
+.birthday-track small {
+  color: #b8adbf;
+  font-size: 11px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.birthday-note {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #8f5b42;
+  color: #fff;
+  font-size: 25px;
+}
+.birthday-actions {
+  display: flex;
+  gap: 8px;
+}
+.birthday-modal button {
+  cursor: pointer;
+}
+.birthday-actions button,
+.birthday-modal footer button,
+.birthday-panel-content > button,
+.birthday-playlist button {
+  border: 1px solid rgba(245, 201, 141, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8ead9;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.birthday-actions button {
+  flex: 1;
+}
+.birthday-modal button.primary {
+  background: #d49a58;
+  color: #1b1110;
+  border-color: #e7bd8b;
+  font-weight: 700;
+}
+.birthday-modal button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.birthday-playlist {
+  display: grid;
+  gap: 7px;
+  margin-top: 15px;
+}
+.birthday-playlist button {
+  text-align: left;
+}
+.birthday-playlist button.selected {
+  border-color: #d49a58;
+  background: rgba(212, 154, 88, 0.16);
+}
+.birthday-photo-wrap {
+  position: relative;
+  height: min(48vh, 390px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #09080d;
+}
+.birthday-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.birthday-photo-wrap button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  background: #09080dbb;
+  color: white;
+  font-size: 25px;
+}
+.birthday-photo-wrap .photo-prev {
+  left: 10px;
+}
+.birthday-photo-wrap .photo-next {
+  right: 10px;
+}
+.birthday-photo-fallback {
+  color: #cfc3b8;
+  font-size: 13px;
+}
+.birthday-panel-content > h3 {
+  font:
+    22px Georgia,
+    serif;
+  color: #f5c98d;
+  margin: 14px 0 4px;
+}
+.birthday-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+.birthday-dots button {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #665a64;
+  padding: 0;
+}
+.birthday-dots button[aria-current="true"] {
+  background: #e8b878;
+  transform: scale(1.3);
+}
+.birthday-timeline {
+  display: grid;
+  gap: 13px;
+}
+.birthday-timeline article {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 13px;
+  align-items: center;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #ffffff18;
+}
+.birthday-timeline img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.birthday-timeline small {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #d8aa76;
+}
+.birthday-timeline h3 {
+  margin: 4px 0;
+  font:
+    18px Georgia,
+    serif;
+  color: #f5c98d;
+}
+.birthday-timeline p {
+  margin: 0;
+  color: #b8adbf;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.birthday-letter {
+  padding: 26px 22px;
+  border: 1px solid rgba(245, 201, 141, 0.25);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f7e9d3, #ead2b2);
+  color: #493329;
+  font:
+    16px/1.8 Georgia,
+    serif;
+}
+.birthday-letter p {
+  margin: 12px 0;
+}
+.birthday-letter h3 {
+  font:
+    26px Georgia,
+    serif;
+  color: #754a37;
+}
+.letter-stamp {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #9d4f51;
+  color: white;
+}
+.letter-sign {
+  text-align: right;
+  font-style: italic;
+}
+.birthday-panel-content label {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+  color: #e8d4bc;
+  font-size: 13px;
+}
+.birthday-panel-content input:not([type="checkbox"]),
+.birthday-panel-content textarea {
+  width: 100%;
+  border: 1px solid #ffffff25;
+  border-radius: 11px;
+  background: #ffffff0b;
+  color: #fff;
+  padding: 11px;
+  font:
+    14px Arial,
+    sans-serif;
+}
+.birthday-panel-content textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.birthday-panel-content .full {
+  width: 100%;
+  margin: 6px 0;
+}
+.birthday-wishes {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+.birthday-wishes article {
+  padding: 12px;
+  border: 1px solid #ffffff18;
+  border-radius: 12px;
+  background: #ffffff08;
+}
+.birthday-wishes strong {
+  color: #f5c98d;
+}
+.birthday-wishes p {
+  margin: 6px 0;
+  color: #f3e8db;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.birthday-wishes small {
+  color: #a99eae;
+  font-size: 10px;
+}
+.birthday-share-card {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 12px;
+  border: 1px solid #e4b57b55;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 10%, #956b4d55, transparent 35%),
+    linear-gradient(135deg, #21152c, #08070d);
+}
+.birthday-share-card small {
+  letter-spacing: 0.2em;
+  color: #e6bd8a;
+}
+.birthday-share-card h3 {
+  font:
+    28px Georgia,
+    serif;
+  color: #fff0df;
+  margin: 18px 0 8px;
+}
+.birthday-share-card p {
+  color: #d9caba;
+  font:
+    14px/1.6 Georgia,
+    serif;
+}
+.birthday-share-card span {
+  color: #e6bd8a;
+  font-size: 12px;
+}
+.birthday-switch {
+  display: flex !important;
+  grid-template-columns: auto 1fr !important;
+  align-items: center;
+  gap: 10px !important;
+}
+.birthday-switch input {
+  accent-color: #d49a58;
+  width: 17px;
+  height: 17px;
+}
+.birthday-divider {
+  height: 1px;
+  background: #ffffff20;
+  margin: 18px 0;
+}
+.birthday-modal footer {
+  padding-top: 14px;
+  border-top: 1px solid #ffffff18;
+}
+.birthday-modal footer button {
+  flex: 1;
+}
+.birthday-reduced-motion *,
+.birthday-reduced-motion *::before,
+.birthday-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+@media (max-width: 640px) {
+  .birthday-tools {
+    right: 7px;
+    top: auto;
+    bottom: 66px;
+    transform: none;
+    flex-direction: row;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 22px;
+  }
+  .birthday-tools button {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+  .birthday-section-nav {
+    bottom: 8px;
+    gap: 4px;
+    padding: 5px 7px;
+  }
+  .birthday-section-nav button {
+    width: 25px;
+    height: 25px;
+  }
+  .birthday-modal {
+    padding: 17px;
+    border-radius: 19px;
+    max-height: 84vh;
+  }
+  .birthday-modal header h2 {
+    font-size: 22px;
+  }
+  .birthday-timeline article {
+    grid-template-columns: 72px 1fr;
+  }
+  .birthday-timeline img {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .birthday-tools button,
+  .birthday-section-nav button {
+    transition: none;
+  }
+}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .birthday-share-card,
+  .birthday-share-card * {
+    visibility: visible !important;
+  }
+  .birthday-share-card {
+    position: absolute;
+    inset: 10%;
+    background: #21152c !important;
+    color: white !important;
+  }
+}
+
+/* Romantic password entrance */
+.love-login-page{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:28px 18px;background:radial-gradient(circle at 15% 15%,#fff8fb 0,#fce8ef 35%,transparent 70%),linear-gradient(145deg,#fff8f3,#f8dce8 55%,#f5e6ed);color:#68404f;font-family:Georgia,'Times New Roman',serif}
+.love-login-page:before,.love-login-page:after{content:'♡';position:absolute;color:rgba(214,133,160,.18);font-size:clamp(180px,30vw,390px);pointer-events:none;line-height:1}
+.love-login-page:before{left:-90px;top:-100px;transform:rotate(-22deg)}.love-login-page:after{right:-90px;bottom:-130px;transform:rotate(18deg)}
+.love-login-hearts{position:absolute;top:6%;left:0;width:100%;text-align:center;color:#d98da8;letter-spacing:1.1rem;font-size:clamp(18px,3vw,30px);opacity:.7;animation:love-float 4s ease-in-out infinite}
+.love-login-card{position:relative;z-index:1;width:min(440px,100%);padding:34px 30px 26px;text-align:center;border:1px solid rgba(255,255,255,.85);border-radius:30px;background:rgba(255,255,255,.78);box-shadow:0 24px 80px rgba(160,91,119,.17),inset 0 1px 0 white;backdrop-filter:blur(16px)}
+.love-login-flower{width:72px;height:72px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;background:#fff0f5;box-shadow:0 8px 24px #e8b8ca66;font-size:36px}
+.love-login-kicker{font:700 9px Arial,sans-serif;letter-spacing:.24em;color:#c17b96;margin:0 0 12px}
+.love-login-card h1{font-size:clamp(30px,7vw,43px);line-height:1.13;font-weight:500;margin:0;color:#75495a}.love-login-card h1 span{font-style:italic;color:#cf7899}
+.love-login-sub{font:14px/1.7 Arial,sans-serif;color:#9c7181;margin:13px 0 23px}
+.love-role-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:18px;background:#f9edf2;margin-bottom:22px}
+.love-role-switch button{border:0;border-radius:13px;padding:11px 8px;background:transparent;color:#a77b8b;font:600 13px Arial,sans-serif;cursor:pointer;transition:.2s}
+.love-role-switch button.active{background:white;color:#bd6688;box-shadow:0 3px 12px #b66b8820}
+.love-password-label{display:block;text-align:left;font:600 12px Arial,sans-serif;color:#916477;margin:0 0 8px 3px}
+.love-password-wrap{height:51px;display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid #efd5df;border-radius:15px;background:#fff}
+.love-password-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#68404f;font:13px Arial,sans-serif}.love-password-wrap input::placeholder{color:#c6aab5}
+.love-show-password{border:0;background:transparent;cursor:pointer;font-size:17px;padding:4px}
+.love-login-submit{width:100%;margin-top:17px;padding:14px;border:0;border-radius:15px;background:linear-gradient(110deg,#d985a5,#c66e91);color:white;font:600 14px Arial,sans-serif;letter-spacing:.02em;box-shadow:0 9px 20px #c66e9140;cursor:pointer;transition:transform .2s,box-shadow .2s}.love-login-submit:hover{transform:translateY(-2px);box-shadow:0 12px 25px #c66e9155}.love-login-submit span{font-size:18px;margin-left:5px}
+.love-login-error{margin:10px 0 0;text-align:left;color:#b64f72;font:12px/1.5 Arial,sans-serif}
+.love-login-foot{margin:23px 0 0;color:#c08da1;font:italic 12px Georgia,serif}
+.love-login-bottom{position:absolute;bottom:18px;color:#bd8197;font:11px Arial,sans-serif;letter-spacing:.08em}
+.love-logout{position:fixed;right:14px;top:14px;z-index:1200;border:1px solid #edc8d6;border-radius:20px;padding:9px 13px;background:#fffafc;color:#a85f7b;font:600 12px Arial,sans-serif;box-shadow:0 4px 16px #6d35451c;cursor:pointer}
+@keyframes love-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:480px){.love-login-card{padding:29px 21px 23px;border-radius:25px}.love-login-hearts{letter-spacing:.55rem}}
+@media(prefers-reduced-motion:reduce){.love-login-hearts{animation:none}.love-login-submit{transition:none}}
